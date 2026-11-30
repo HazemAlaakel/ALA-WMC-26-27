@@ -4,6 +4,7 @@ build/
 coverage/
 *.tsbuildinfo
 .env
+local.db
 .env.local
 .env.*.local
 *.log
