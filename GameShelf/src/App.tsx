@@ -1,3 +1,5 @@
+import GameCard from './components/GameCard'
+import ShelfHeader from './components/ShelfHeader'
 import './App.css'
 
 // JSX und HTML
@@ -10,61 +12,67 @@ import './App.css'
 function App() {
   return (
     <main className="shelf">
-      <header className="shelf-header">
-        <h1>GameShelf</h1>
-        <p>My game collection</p>
-        <p>See what I’m playing, what I’ve finished, and what’s next.</p>
-      </header>
+      <ShelfHeader
+        title="GameShelf"
+        subtitle="My game collection"
+        description="See what I’m playing, what I’ve finished, and what’s next."
+      />
 
       <section className="shelf-section" aria-labelledby="playing">
         <h2 id="playing">Currently playing</h2>
         <div className="game-grid">
-          <article className="game-card">
-            <h3>Elden Ring</h3>
-            <p>Action RPG · PC</p>
-            <span className="status status-playing">Playing</span>
-            <p className="playtime">42 hours played</p>
-          </article>
-          <article className="game-card">
-            <h3>Minecraft</h3>
-            <p>Sandbox · PC</p>
-            <span className="status status-playing">Playing</span>
-            <p className="playtime">128 hours played</p>
-          </article>
+          <GameCard
+            title="Elden Ring"
+            genre="Action RPG"
+            platform="PC"
+            status="Playing"
+            hoursPlayed={42}
+          />
+          <GameCard
+            title="Minecraft"
+            genre="Sandbox"
+            platform="PC"
+            status="Playing"
+            hoursPlayed={128}
+          />
         </div>
       </section>
 
       <section className="shelf-section" aria-labelledby="completed">
         <h2 id="completed">Completed</h2>
         <div className="game-grid">
-          <article className="game-card">
-            <h3>Hades</h3>
-            <p>Roguelike · PC</p>
-            <span className="status status-completed">Completed</span>
-            <p className="playtime">36 hours played</p>
-          </article>
-          <article className="game-card">
-            <h3>Portal 2</h3>
-            <p>Puzzle · PC</p>
-            <span className="status status-completed">Completed</span>
-            <p className="playtime">12 hours played</p>
-          </article>
+          <GameCard
+            title="Hades"
+            genre="Roguelike"
+            platform="PC"
+            status="Completed"
+            hoursPlayed={36}
+          />
+          <GameCard
+            title="Portal 2"
+            genre="Puzzle"
+            platform="PC"
+            status="Completed"
+            hoursPlayed={12}
+          />
         </div>
       </section>
 
       <section className="shelf-section" aria-labelledby="wishlist">
         <h2 id="wishlist">Wishlist</h2>
         <div className="game-grid">
-          <article className="game-card">
-            <h3>Hollow Knight</h3>
-            <p>Metroidvania · PC</p>
-            <span className="status status-wishlist">Wishlist</span>
-          </article>
-          <article className="game-card">
-            <h3>Stardew Valley</h3>
-            <p>Farming sim · PC</p>
-            <span className="status status-wishlist">Wishlist</span>
-          </article>
+          <GameCard
+            title="Hollow Knight"
+            genre="Metroidvania"
+            platform="PC"
+            status="Wishlist"
+          />
+          <GameCard
+            title="Stardew Valley"
+            genre="Farming sim"
+            platform="PC"
+            status="Wishlist"
+          />
         </div>
       </section>
     </main>
