@@ -8,16 +8,4 @@
 .game-card h3 { font-size: 1rem; }
 .game-card p { margin-top: 6px; color: #b4b6c1; font-size: .875rem; }
 
-.status {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 4px 8px;
-  border-radius: 5px;
-  font-size: .75rem;
-  font-weight: 600;
-}
-
-.status[data-status="Playing"] { background: #26341c; color: #ccf580; }
-.status[data-status="Completed"] { background: #292d4a; color: #b2beff; }
-.status[data-status="Wishlist"] { background: #38263b; color: #dfafe6; }
 .game-card .playtime { margin-top: 10px; }

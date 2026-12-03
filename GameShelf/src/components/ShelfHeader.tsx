@@ -1,17 +1,18 @@
+import type { ReactNode } from 'react'
 import './ShelfHeader.css'
 
-type ShelfHeaderProps = {
+interface ShelfHeaderProps {
   title: string
   subtitle: string
-  description: string
+  children?: ReactNode
 }
 
-function ShelfHeader(props: ShelfHeaderProps) {
+function ShelfHeader({ title, subtitle, children }: ShelfHeaderProps) {
   return (
     <header className="shelf-header">
-      <h1>{props.title}</h1>
-      <p>{props.subtitle}</p>
-      <p>{props.description}</p>
+      <h1>{title}</h1>
+      <p className="shelf-subtitle">{subtitle}</p>
+      {children != null && <div className="shelf-description">{children}</div>}
     </header>
   )
 }

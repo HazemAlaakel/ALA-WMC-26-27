@@ -9,13 +9,13 @@
   line-height: 1.1;
 }
 
-.shelf-header p:first-of-type {
+.shelf-subtitle {
   margin-top: 10px;
   font-size: 1.2rem;
   font-weight: 600;
 }
 
-.shelf-header p:last-of-type {
+.shelf-description {
   margin-top: 8px;
   color: #b4b6c1;
 }

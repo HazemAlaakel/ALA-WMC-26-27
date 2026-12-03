@@ -1,0 +1,12 @@
+.game-status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.game-status[data-status="playing"] { background: #26341c; color: #ccf580; }
+.game-status[data-status="completed"] { background: #292d4a; color: #b2beff; }
+.game-status[data-status="wishlist"] { background: #38263b; color: #dfafe6; }

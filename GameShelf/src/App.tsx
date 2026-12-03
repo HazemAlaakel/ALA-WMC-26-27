@@ -1,5 +1,6 @@
-import GameCard from './components/GameCard'
+import GameSection from './components/GameSection'
 import ShelfHeader from './components/ShelfHeader'
+import { games } from './data/games'
 import './App.css'
 
 // JSX und HTML
@@ -10,71 +11,25 @@ import './App.css'
 // 5. Ausdrücke: JSX `<p>{2 + 3}</p>` zeigt 5 an. HTML zeigt die Klammern als Text.
 
 function App() {
+  const sortedGames = [...games].sort((a, b) => a.title.localeCompare(b.title))
+  const playing = sortedGames.filter(game => game.status === 'playing')
+  const completed = sortedGames.filter(game => game.status === 'completed')
+  const wishlist = sortedGames.filter(game => game.status === 'wishlist')
+
   return (
     <main className="shelf">
-      <ShelfHeader
-        title="GameShelf"
-        subtitle="My game collection"
-        description="See what I’m playing, what I’ve finished, and what’s next."
+      <ShelfHeader title="GameShelf" subtitle="My game collection">
+        <p>See what I’m playing, what I’ve finished, and what’s next.</p>
+      </ShelfHeader>
+
+      <GameSection id="playing" title="Currently playing" games={playing} />
+      <GameSection id="completed" title="Completed" games={completed} />
+      <GameSection
+        id="wishlist"
+        title="Wishlist"
+        games={wishlist}
+        emptyMessage="No games on your wishlist yet."
       />
-
-      <section className="shelf-section" aria-labelledby="playing">
-        <h2 id="playing">Currently playing</h2>
-        <div className="game-grid">
-          <GameCard
-            title="Elden Ring"
-            genre="Action RPG"
-            platform="PC"
-            status="Playing"
-            hoursPlayed={42}
-          />
-          <GameCard
-            title="Minecraft"
-            genre="Sandbox"
-            platform="PC"
-            status="Playing"
-            hoursPlayed={128}
-          />
-        </div>
-      </section>
-
-      <section className="shelf-section" aria-labelledby="completed">
-        <h2 id="completed">Completed</h2>
-        <div className="game-grid">
-          <GameCard
-            title="Hades"
-            genre="Roguelike"
-            platform="PC"
-            status="Completed"
-            hoursPlayed={36}
-          />
-          <GameCard
-            title="Portal 2"
-            genre="Puzzle"
-            platform="PC"
-            status="Completed"
-            hoursPlayed={12}
-          />
-        </div>
-      </section>
-
-      <section className="shelf-section" aria-labelledby="wishlist">
-        <h2 id="wishlist">Wishlist</h2>
-        <div className="game-grid">
-          <GameCard
-            title="Hollow Knight"
-            genre="Metroidvania"
-            platform="PC"
-            status="Wishlist"
-          />
-          <GameCard
-            title="Stardew Valley"
-            genre="Farming sim"
-            platform="PC"
-            status="Wishlist"
-          />
-        </div>
-      </section>
     </main>
   )
 }

@@ -1,22 +1,24 @@
+import StatusBadge from './StatusBadge'
+import type { Game } from '../types/game'
 import './GameCard.css'
 
-type GameCardProps = {
-  title: string
-  genre: string
-  platform: string
-  status: string
-  hoursPlayed?: number
+interface GameCardProps {
+  game: Game
 }
 
-function GameCard(props: GameCardProps) {
+function GamePlaytime({ hoursPlayed }: { hoursPlayed?: number }) {
+  if (hoursPlayed === undefined) return null
+
+  return <p className="playtime">{hoursPlayed} hours played</p>
+}
+
+function GameCard({ game }: GameCardProps) {
   return (
     <article className="game-card">
-      <h3>{props.title}</h3>
-      <p>{props.genre} · {props.platform}</p>
-      <span className="status" data-status={props.status}>{props.status}</span>
-      {props.hoursPlayed !== undefined && (
-        <p className="playtime">{props.hoursPlayed} hours played</p>
-      )}
+      <h3>{game.title}</h3>
+      <p>{game.genre} · {game.platform}</p>
+      <StatusBadge status={game.status} />
+      <GamePlaytime hoursPlayed={game.hoursPlayed} />
     </article>
   )
 }
